@@ -1,0 +1,38 @@
+bigdoc-rag/
+├── requirements.txt
+├── .env.example                # API密钥等配置
+├── config.py                   # 全局配置（模型名、分块大小、top_k等）
+├── main.py                     # FastAPI入口 / CLI入口
+├── models/                     # Pydantic模型（请求/响应、内部数据结构）
+│   └── schemas.py
+├── pipeline/                   # 核心流程编排
+│   ├── offline_pipeline.py     # 文档摄入与索引
+│   └── online_pipeline.py      # 查询处理、检索、生成
+├── parser/                     # 模块1：文档解析与结构提取
+│   ├── base.py
+│   ├── pdf_parser.py
+│   └── table_extractor.py
+├── chunker/                    # 模块2：层次化分块
+│   ├── hierarchical_chunker.py
+│   └── metadata.py
+├── indexer/                    # 模块3：索引构建
+│   ├── vector_store.py         # 向量库交互（Milvus/Qdrant）
+│   ├── sparse_index.py         # BM25索引
+│   └── summary_indexer.py      # 摘要向量与假设性问题
+├── retriever/                  # 模块4：检索
+│   ├── hybrid_retriever.py     # 混合粗召回
+│   ├── reranker.py             # 精排（cross-encoder）
+│   └── query_rewriter.py       # 查询理解与重写
+├── generator/                  # 模块5：生成
+│   ├── context_assembler.py    # 上下文动态组装
+│   ├── prompt_templates.py     # 提示词模板
+│   └── llm_client.py           # 大模型调用封装
+├── evaluator/                  # 模块6：评估
+│   └── metrics.py
+├── utils/                      # 通用工具
+│   ├── token_counter.py
+│   └── cache.py
+└── tests/                      # 对应每个模块的测试
+    ├── test_parser.py
+    ├── test_chunker.py
+    └── ...

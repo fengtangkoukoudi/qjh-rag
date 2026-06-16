@@ -1,0 +1,38 @@
+# Environment - contains real API keys, DO NOT commit
+.env
+
+# Python virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+
+# Logs
+*.log
+server_output.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Qdrant data (if any)
+qdrant_data/

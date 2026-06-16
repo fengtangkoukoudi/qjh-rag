@@ -1,0 +1,47 @@
+# Core Dependencies
+python-dotenv==1.0.0
+pydantic>=2.7.1
+pydantic-settings>=2.2.1
+pywin32>=306
+
+# LlamaIndex & Vector Store
+llama-index==0.10.11
+llama-index-vector-stores-qdrant==0.2.1
+qdrant-client==1.9.1
+
+# Embedding & Reranker
+transformers==4.39.3
+torch==2.2.2
+sentence-transformers==2.6.1
+FlagEmbedding==1.2.10
+
+# LLM
+openai==1.30.1
+langchain==0.1.16
+langchain-core==0.1.42
+
+# Utils
+tenacity==8.2.3
+python-dateutil==2.8.2
+
+# Sparse Index
+rank-bm25==0.2.2
+jieba==0.42.1
+numpy==1.26.4
+
+# PDF Parsing
+PyMuPDF==1.23.26
+unstructured==0.13.6
+unstructured[pdf]==0.13.6
+pillow==10.3.0
+
+# FastAPI & Web Server
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+
+# Testing
+pytest==8.1.1
+pytest-asyncio==0.23.6
+pytest-cov==5.0.0
+pytest-mock==3.12.0
+httpx==0.27.0

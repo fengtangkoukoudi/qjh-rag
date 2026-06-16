@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大文档RAG系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <div class="header-logo">R</div>
+                <h1 class="title">大文档RAG系统</h1>
+            </div>
+            <div class="header-info">
+                <span id="docCount" class="doc-count">已索引: 0 篇文档</span>
+                <span id="systemStatus" class="status-badge status-checking">检查中...</span>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="query">问答查询</button>
+            <button class="nav-tab" data-tab="upload">文档上传</button>
+            <button class="nav-tab" data-tab="documents">文档管理</button>
+            <button class="nav-tab" data-tab="status">系统状态</button>
+        </nav>
+
+        <main class="main-content">
+            <section id="querySection" class="tab-content active">
+                <div class="query-container">
+                    <div class="query-input-group">
+                        <textarea id="queryInput" class="query-textarea" placeholder="输入您的问题..."></textarea>
+                        <div class="query-actions">
+                            <button id="queryBtn" class="btn btn-primary">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M2.5 1.5a.5.5 0 0 1 .5.5v2.5h2.5a.5.5 0 0 1 0 1H3v2.5a.5.5 0 0 1-1 0V4H.5a.5.5 0 0 1 0-1H3V.5a.5.5 0 0 1 .5-.5z"/>
+                                    <path d="M7.5 1.5a.5.5 0 0 1 .5.5v1.5H9.5a.5.5 0 0 1 0 1H8v1.5a.5.5 0 0 1-1 0V4H5.5a.5.5 0 0 1 0-1H7V1.5a.5.5 0 0 1 .5-.5z"/>
+                                    <path d="M13.5 8a.5.5 0 0 1 .5.5V10h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V11h-1.5a.5.5 0 0 1 0-1H13V8.5a.5.5 0 0 1 .5-.5z"/>
+                                    <path d="M6.5 14a.5.5 0 0 1 .5.5V16h1.5a.5.5 0 0 1 0 1H7v1.5a.5.5 0 0 1-1 0V17H4.5a.5.5 0 0 1 0-1H6v-1.5a.5.5 0 0 1 .5-.5z"/>
+                                </svg>
+                                <span class="btn-text">提交问题</span>
+                                <span class="btn-loading" style="display: none;">处理中...</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="queryResult" class="query-result" style="display: none;">
+                        <div class="result-header">
+                            <h3>回答</h3>
+                            <button id="clearResultBtn" class="btn btn-small btn-secondary">清空</button>
+                        </div>
+                        <div id="answerContent" class="answer-content"></div>
+
+                        <div class="sources-section">
+                            <h4>参考来源</h4>
+                            <div id="sourcesList" class="sources-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="uploadSection" class="tab-content">
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p class="upload-text">拖拽PDF文件到此处</p>
+                        <p class="upload-subtext">或点击选择文件</p>
+                        <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                    </div>
+
+                    <div id="uploadProgress" class="upload-progress" style="display: none;">
+                        <h3>处理进度</h3>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div id="progressBar" class="progress-fill"></div>
+                            </div>
+                            <span id="progressText" class="progress-text">0%</span>
+                        </div>
+                        <div id="uploadStatus" class="upload-status"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="documentsSection" class="tab-content">
+                <div class="documents-container">
+                    <div class="documents-actions">
+                        <button id="refreshDocsBtn" class="btn btn-secondary">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path fill-rule="evenodd" d="M8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.001 7.001 0 0 1 14.95 6.5a.75.75 0 0 1-1.434.445A5.5 5.5 0 0 0 8 2.5z"/>
+                                <path fill-rule="evenodd" d="M8 13.5a5.488 5.488 0 0 0 4.131-1.869l-1.204-1.204A.25.25 0 0 1 11.104 10H14.75a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.001 7.001 0 0 1 1.05 9.5a.75.75 0 0 1 1.434-.445A5.5 5.5 0 0 0 8 13.5z"/>
+                            </svg>
+                            刷新列表
+                        </button>
+                        <button id="deleteAllDocsBtn" class="btn btn-danger">清空所有文档</button>
+                    </div>
+                    <div id="documentsList" class="documents-list">
+                        <div class="empty-state">
+                            <p>暂无文档</p>
+                            <small>请先上传文档</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="statusSection" class="tab-content">
+                <div class="status-container">
+                    <div class="status-grid">
+                        <div class="status-card">
+                            <h3>系统健康</h3>
+                            <div id="healthStatus" class="status-value status-checking">检查中...</div>
+                        </div>
+                        <div class="status-card">
+                            <h3>已索引文档</h3>
+                            <div id="totalDocs" class="status-value">-</div>
+                        </div>
+                        <div class="status-card">
+                            <h3>API状态</h3>
+                            <div id="apiStatus" class="status-value status-checking">检查中...</div>
+                        </div>
+                        <div class="status-card">
+                            <h3>最后更新</h3>
+                            <div id="lastUpdate" class="status-value">-</div>
+                        </div>
+                    </div>
+
+                    <div class="config-info">
+                        <h3>系统配置</h3>
+                        <div id="configDetails" class="config-details"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
